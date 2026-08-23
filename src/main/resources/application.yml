@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: ss08-crm-ticket-assistant
+
+  datasource:
+    url: ${DATASOURCE_URL:jdbc:postgresql://aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres?sslmode=require}
+    username: ${DATASOURCE_USERNAME:postgres.your_project_id}
+    password: ${DATASOURCE_PASSWORD:YourSecurePassword}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: SupabaseHikariPool
+      maximum-pool-size: 4
+      minimum-idle: 2
+      idle-timeout: 30000
+      connection-timeout: 20000
+      max-lifetime: 600000
+
+  ai:
+    vectorstore:
+      pgvector:
+        table-name: vector_store
+        dimension: 768
+        initialize-schema: true
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      embedding:
+        options:
+          model: nomic-embed-text
+
+logging:
+  level:
+    root: INFO
+    com.rikkei.crm: DEBUG
+    org.springframework.ai: INFO
+    com.zaxxer.hikari: INFO
